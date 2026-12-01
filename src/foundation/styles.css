@@ -1358,6 +1358,8 @@
   --color-scrim: var(--scrim);
   /* The one focus ring colour: at least 3:1 against surfaces in every theme. */
   --color-focus-ring: color-mix(in oklab, var(--focus) 75%, transparent);
+  /* Field halo: decorative (about 1.2:1); the --focus border carries the 3:1. Set --ds-field-focus-ring on a scope to tint it. */
+  --color-field-focus-ring: var(--ds-field-focus-ring, color-mix(in srgb, var(--focus) 14%, transparent));
   --color-danger-background: var(--danger-background);
   --color-danger-border: var(--danger-border);
   --color-danger-foreground: var(--danger-foreground);

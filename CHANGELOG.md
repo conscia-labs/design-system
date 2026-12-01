@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.9.1 - 2026-12-01
+
+Fields now focus softly: the border turns the focus colour and a faint halo
+surrounds it, in place of the hard ring. Beacon Work's chat composer used
+this look and trialled it on every field; three apps had copied it locally
+and drifted, so it now lives here.
+
+### Upgrading from 1.9.0
+
+No export is removed or renamed. Focused fields look calmer, so expect to
+replace visual snapshots that capture one. Apps that copied the composer
+focus onto fields, such as Beacon Work's field override and composer focus
+rules, can delete those copies; they used a 70% border, which fell short of
+3:1.
+
+### Changed
+
+- **Fields focus with the `--focus` border and a faint 3px halo.** `Input`,
+  `Textarea`, `SelectTrigger`, `DatePicker`, `SearchableSelect`,
+  `InputGroup`, `NumberField`, `MultiSelect`, `TagInput` and
+  `DateTimeField` take the new `field-focus-ring` Tailwind colour: `--focus`
+  at 14%, in every mood, density and appearance. Airy fields still turn
+  from their tinted fill to the surface on focus. The halo is decorative
+  (about 1.2:1); the border is the indicator, at 4.0:1 or more against
+  field fills, surfaces and canvases in light, 4.9:1 or more in dark, and
+  5.0:1 or more on the burgundy chrome. Invalid and disabled fields are
+  unchanged.
+- Buttons, checkboxes, radios, switches, rows, links and every other
+  non-field control keep the strong `focus-ring`.
+
+### Added
+
+- **`--ds-field-focus-ring`**: set this colour on a scope to tint the field
+  halo there. Unset, it follows `--focus`. Set `--focus` on the same scope
+  to tint the border too, and keep it 3:1 against the field's surroundings.
+
 ## 1.9.0 - 2026-11-17
 
 The sidebar and app header now sit back so the content leads. Next to other
