@@ -88,3 +88,15 @@ test("release command requires main before tagging", async () => {
   assert.match(releaseScript, /if \(branch\.stdout !== "main"\)/);
   assert.match(releaseScript, /Release tags must be created from main/);
 });
+
+test("changelog leads with a dated entry for the package version", async () => {
+  const { version } = await readJson("package.json");
+  const changelog = await readFile("CHANGELOG.md", "utf8");
+  const [latest] = changelog.match(/^## .*$/m) ?? [];
+
+  assert.match(
+    latest ?? "",
+    new RegExp(`^## ${version.replaceAll(".", "\\.")} - \\d{4}-\\d{2}-\\d{2}$`),
+    `CHANGELOG.md must start with "## ${version} - YYYY-MM-DD"; add an entry for this version.`,
+  );
+});
