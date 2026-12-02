@@ -51,8 +51,30 @@ version and branch ancestry, builds the playground, deploys GitHub Pages, and
 publishes the package to npm.
 
 The `pnpm version` lifecycle hook automatically refreshes the README release
-marker and generated agent metadata. Only the changelog and release notes need
-manual version-specific edits.
+marker and generated agent metadata. Only the changelog needs a manual
+version-specific edit.
+
+### Changelog
+
+Every version bump adds an entry at the top of `CHANGELOG.md`, in the same
+pull request:
+
+```md
+## X.Y.Z - YYYY-MM-DD
+
+One paragraph on what changed and why.
+
+### Upgrading from <previous version>
+### Added
+### Changed
+### Fixed
+```
+
+Keep only the sections that apply. Write for someone upgrading an app: name
+the components and tokens affected, and say what they must change or can
+delete. `pnpm test` fails when the first entry does not match the version in
+`package.json`, so CI blocks the pull request and the tag workflow blocks the
+release. The file ships in the npm package.
 
 ## Recommended GitHub branch rules (when available)
 

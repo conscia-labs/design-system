@@ -12,6 +12,7 @@
     "dist",
     "AGENT_GUIDE.md",
     "agent-manifest.json",
+    "CHANGELOG.md",
     "README.md"
   ],
   "bin": {
