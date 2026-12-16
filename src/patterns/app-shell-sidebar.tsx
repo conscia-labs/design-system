@@ -27,8 +27,8 @@ function AppSidebar({
 }: React.ComponentProps<"aside"> & {
   side?: "left" | "right";
   /**
-   * Use the appearance-aware sidebar by default; explicit variants remain
-   * available. `brand` paints the sidebar Conscia burgundy in both
+   * Use the appearance-aware sidebar by default, in every mood: light in
+   * light mode, dark in dark mode. Explicit variants remain available. `brand` paints the sidebar Conscia burgundy in both
    * appearances, as on conscia.com.
    */
   variant?: "light" | "dark" | "auto" | "brand";

@@ -2,8 +2,12 @@ export type ConsciaAppearance = "light" | "dark" | "system";
 export type ConsciaDensity = "compact" | "comfortable" | "operational";
 /**
  * How open a page feels, set with a `data-mood` attribute on the root or a
- * subtree. `current` means no attribute. Unlike appearance and density it is
- * a product decision per surface, not a stored user preference.
+ * subtree. `balanced` is the standard: set it on the root of every app.
+ * Unlike appearance and density it is a product decision per surface, not a
+ * stored user preference.
+ *
+ * `current` (no attribute, the older bordered look) is deprecated. It keeps
+ * working in 1.x; in 2.0 it is removed and an app with no mood gets balanced.
  */
 export type ConsciaMood = "current" | "balanced" | "airy";
 

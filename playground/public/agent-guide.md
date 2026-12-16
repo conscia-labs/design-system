@@ -58,8 +58,10 @@ Set shared preferences on the document root:
 Supported appearance values are `light`, `dark`, and `system`. Supported
 density values are `comfortable`, `compact`, and `operational`.
 
-Optional `data-mood` values are `balanced` and `airy` (no attribute is the
-current bordered look). Set a mood on the root or on a subtree that also sets
+`data-mood` values are `balanced` and `airy`. Put `data-mood="balanced"` on
+the root of every app: it is the standard. No attribute is the older bordered
+look, deprecated and replaced by balanced in 2.0; do not build new screens
+without a mood. Set a mood on the root or on a subtree that also sets
 `bg-canvas`; `moodProps(mood)` returns the attribute. On the root, a mood
 also restyles the sidebar through three independent options, each following
 the mood while left at `auto`: `AppShell sidebarLayout` (`auto`, `flush`,
@@ -184,9 +186,10 @@ playground route for each family.
 - Use `ConfirmationDialog` or `AlertDialog` only for consequential decisions.
 - Use `operational` density for information-heavy administration, inventory,
   and workspace surfaces. Keep `comfortable` for general-purpose product UI.
-- Use `data-mood="balanced"` as an app-wide default when a product should feel
-  less boxed in. Use `data-mood="airy"` for overview, onboarding, empty-state,
-  and short settings pages, never for the workbench, logs, or long tables.
+- Use `data-mood="balanced"` on the root of every app. Use `data-mood="airy"`
+  for overview, onboarding, empty-state, and short settings pages, never for
+  the workbench, logs, or long tables; those use `operational` density inside
+  balanced.
 - Use `MetricCard tone` (`highlight`, `supporting`, `accent`, `muted`) for at
   most one row of headline tiles. Status stays in badges and trends.
 

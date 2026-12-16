@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.9.2 - 2026-12-16
+
+Moods become the standard way to style an app, with balanced as the default,
+and a mood no longer recolours the sidebar. Apps were getting a burgundy
+sidebar as a side effect of choosing a mood, in light and dark alike.
+
+### Upgrading from 1.9.1
+
+No export is removed or renamed.
+
+- An app that sets `data-mood` and leaves `AppSidebar variant` at `auto` loses
+  the burgundy sidebar: it is now light in light mode and dark in dark mode.
+  To keep burgundy, set `variant="brand"`.
+- An app with no `data-mood` looks the same, but that look is now deprecated.
+  Add `data-mood="balanced"` to the root. For dense surfaces such as a
+  workbench, logs, or long tables, add `operational` density there.
+- Expect to replace visual snapshots that capture a sidebar under a mood.
+
+### Changed
+
+- **`AppSidebar variant="auto"` follows appearance in every mood.** Balanced
+  and airy no longer turn it burgundy. The white active-item fills they used
+  on burgundy now apply to `variant="brand"` only; a light or dark sidebar
+  gets the normal active tint in balanced and a solid pill in airy.
+
+### Deprecated
+
+- **Running without a mood.** The bordered look you get with no `data-mood`,
+  `"current"` in `ConsciaMood`, `moodOptions`, and `moodProps`, keeps working
+  in 1.x. In 2.0 it is removed and an app with no mood gets balanced.
+
 ## 1.9.1 - 2026-12-01
 
 Fields now focus softly: the border turns the focus colour and a faint halo
