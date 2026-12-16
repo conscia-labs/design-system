@@ -8,7 +8,7 @@ primitives, and product patterns for operational applications.
 
 > **Package:** available publicly as [`@conscia-labs/design-system`](https://www.npmjs.com/package/@conscia-labs/design-system).
 >
-> **Current release:** `1.9.1` is the latest stable v1 release.
+> **Current release:** `1.9.2` is the latest stable v1 release.
 >
 > **Documentation:** browse the [live design system](https://conscia-labs.github.io/design-system/)
 > for the complete component reference, examples, and usage guidance.
@@ -85,21 +85,25 @@ Set shared appearance and density preferences on the document root:
 Appearance values are `light`, `dark`, and `system`. Density values are
 `comfortable`, `compact`, and `operational`.
 
-Set `data-mood` to make a page feel more open. Density sets how much fits;
-mood sets the spacing, corners, borders, and type around it. With no
-attribute you get the current bordered look. `balanced` drops card borders
-and shadows, rounds corners, and enlarges titles and metric values; it works
-as an app-wide default. `airy` goes further, with pill buttons, filled fields,
-and taller rows, for overview pages, onboarding, empty states, and short
-settings pages. Put it on the root, or on a subtree that also sets
+Every app sets a mood. Density sets how much fits; mood sets the spacing,
+corners, borders, and type around it. `balanced` is the standard: put
+`data-mood="balanced"` on the root. It drops card borders and shadows, rounds
+corners, and enlarges titles and metric values. `airy` goes further, with pill
+buttons, filled fields, and taller rows, for overview pages, onboarding, empty
+states, and short settings pages. Set it on a subtree that also sets
 `bg-canvas`:
 
 ```tsx
-<main data-mood="airy" className="bg-canvas">
+<html data-mood="balanced">
+  ...
+  <main data-mood="airy" className="bg-canvas">
 ```
 
-A mood wins over a density preset on the same element. Keep the current look
-with `operational` density for the workbench, logs, and long tables.
+Running with no `data-mood` (the older bordered look, `"current"` in
+`ConsciaMood`) is deprecated. It keeps working in 1.x; in 2.0 an app with no
+mood gets balanced. A mood wins over a density preset on the same element, so
+for the workbench, logs, and long tables use `operational` density inside
+balanced.
 
 On the root, a mood also restyles the `AppShell` sidebar, through three
 options that each follow the mood while left at `auto`:
@@ -109,9 +113,10 @@ options that each follow the mood while left at `auto`:
   <AppSidebar variant="auto" activeStyle="auto"> {/* variant: auto | light | dark | brand; activeStyle: auto | tint | solid */}
 ```
 
-Under a mood, `auto` floats the sidebar, turns it burgundy, and gives the
-active item a brighter fill (balanced) or a solid pill (airy). Set any option
-explicitly to keep it the same in every mood.
+Under a mood, `auto` floats the sidebar and, in airy, makes the active item a
+solid pill. Set any option explicitly to keep it the same in every mood. A
+mood does not change the sidebar's colour: `variant="auto"` is light in light
+mode and dark in dark mode, and `variant="brand"` is the burgundy sidebar.
 
 `AppShell headerLayout="auto"` lets the header follow the mood too. Without a
 mood the header runs across the top (integrated); under balanced or airy the

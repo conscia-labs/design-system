@@ -1064,7 +1064,7 @@ test("balanced and airy moods keep text legible on their canvases and tints", ()
   // Uppercase labels and utility borders need selector rules, not just tokens.
   assert.match(styles, /\[data-slot="eyebrow"\], \[data-slot="table-head"\], \[data-slot="table-head"\] button\) \{\s*text-transform: none;/);
 
-  // Moods float a burgundy sidebar unless the shell asks for a flush one.
+  // Moods float the sidebar unless the shell asks for a flush one.
   const balancedBlock = styles.match(/\[data-mood="balanced"\] \{([^}]*)\}/)[1];
   const airyBlock = styles.match(/\[data-mood="airy"\] \{([^}]*)\}/)[1];
   assert.match(balancedBlock, /--ds-app-sidebar-inset: var\(--ds-sidebar-float-inset\);/);
@@ -1075,9 +1075,12 @@ test("balanced and airy moods keep text legible on their canvases and tints", ()
     styles.indexOf('[data-sidebar-layout="flush"] {') > styles.indexOf('[data-mood="airy"] {'),
     "the flush layout must follow the mood blocks so it wins on the same element",
   );
-  assert.match(styles, /\[data-sidebar-variant="brand"\],\n:is\(:root\[data-mood="balanced"\][^{]*\[data-sidebar-variant="auto"\] \{\s*--sidebar-canvas: var\(--palette-burgundy\);/);
-  // The balanced fill must not reach airy, whose auto active item is the solid pill.
-  assert.match(styles, /\n\[data-mood="balanced"\] \[data-sidebar-active="auto"\][^{]*\{\s*--sidebar-active-background: rgb\(255 255 255 \/ 14%\);/);
+  // A mood never recolours the sidebar: auto follows the appearance, and burgundy is the explicit brand variant.
+  assert.match(styles, /\n\[data-sidebar-variant="brand"\] \{\s*--sidebar-canvas: var\(--palette-burgundy\);/);
+  assert.match(styles, /\n\[data-chrome="brand"\] \{\s*color-scheme: dark;/);
+  assert.doesNotMatch(styles, /data-mood="(balanced|airy)"\]\) \[data-sidebar-variant="auto"\] \{/);
+  // The balanced white-overlay fill is for brand sidebars only, and must not reach airy, whose auto active item is the solid pill.
+  assert.match(styles, /\n\[data-mood="balanced"\] \[data-sidebar-active="auto"\]\[data-sidebar-variant="brand"\] [^{]*\{\s*--sidebar-active-background: rgb\(255 255 255 \/ 14%\);/);
   // Solid active items invert the sidebar, so they read on every variant.
   assert.match(styles, /\[data-sidebar-active="solid"\] :is\([^)]*\) \{\s*--sidebar-active-background: var\(--sidebar-primary-text\);\s*--sidebar-active-foreground: var\(--sidebar-canvas\);/);
   // Burgundy on the white active pill and white on burgundy both clear AA.

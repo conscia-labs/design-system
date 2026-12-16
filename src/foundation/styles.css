@@ -821,8 +821,7 @@
  * re-points the surface, text, border, and control roles so every component
  * inside reads light-on-burgundy in either appearance.
  */
-[data-chrome="brand"],
-:is(:root[data-mood="balanced"], :root[data-mood="airy"], [data-mood="balanced"], [data-mood="airy"]) [data-sidebar-variant="auto"] {
+[data-chrome="brand"] {
   color-scheme: dark;
   --canvas: var(--palette-burgundy);
   --surface: var(--palette-burgundy-raised);
@@ -854,8 +853,7 @@
   --ds-supergraphic-color: var(--palette-electric-blue);
 }
 
-[data-sidebar-variant="brand"],
-:is(:root[data-mood="balanced"], :root[data-mood="airy"], [data-mood="balanced"], [data-mood="airy"]) [data-sidebar-variant="auto"] {
+[data-sidebar-variant="brand"] {
   --sidebar-canvas: var(--palette-burgundy);
   --sidebar-header: var(--palette-burgundy);
   --sidebar-content: var(--palette-burgundy);
@@ -996,13 +994,12 @@
 
 /*
  * Mood sidebars. Each sidebar option follows the mood only while it is
- * left at auto: AppSidebar variant="auto" turns Conscia burgundy (see the
- * brand blocks above), AppShell sidebarLayout="auto" floats it, and
- * AppSidebar activeStyle="auto" brightens the active fill in balanced and
- * makes it a solid pill in airy. Set any of them explicitly to opt out.
- * Put the mood on the root so the mobile drawer follows it. The light and
- * quiet sidebar rules wrap their root condition in :where() so the mood
- * colors outrank them.
+ * left at auto: AppShell sidebarLayout="auto" floats it, and AppSidebar
+ * activeStyle="auto" makes the active item a solid pill in airy (and
+ * brightens the fill of a brand sidebar in balanced). The colour is not a
+ * mood option: variant="auto" follows the appearance in every mood, and
+ * burgundy is the explicit variant="brand". Set any option explicitly to
+ * opt out. Put the mood on the root so the mobile drawer follows it.
  */
 :is([data-mood="balanced"], [data-mood="airy"]) [data-slot="app-sidebar"] {
   border-color: transparent;
@@ -1024,11 +1021,11 @@
  * inverts the sidebar: its text color becomes the fill and its canvas the
  * text, which reads in every variant.
  */
-:is([data-mood="balanced"], [data-mood="airy"]) [data-sidebar-active="auto"]:is([data-sidebar-variant="brand"], [data-sidebar-variant="auto"]) {
+:is([data-mood="balanced"], [data-mood="airy"]) [data-sidebar-active="auto"][data-sidebar-variant="brand"] {
   --sidebar-hover: rgb(255 255 255 / 8%);
 }
 
-[data-mood="balanced"] [data-sidebar-active="auto"]:is([data-sidebar-variant="brand"], [data-sidebar-variant="auto"]) :is([data-slot="navigation-item"], [data-slot="navigation-sub-item"]) {
+[data-mood="balanced"] [data-sidebar-active="auto"][data-sidebar-variant="brand"] :is([data-slot="navigation-item"], [data-slot="navigation-sub-item"]) {
   --sidebar-active-background: rgb(255 255 255 / 14%);
 }
 

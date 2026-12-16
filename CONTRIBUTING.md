@@ -67,6 +67,7 @@ One paragraph on what changed and why.
 ### Upgrading from <previous version>
 ### Added
 ### Changed
+### Deprecated
 ### Fixed
 ```
 

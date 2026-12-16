@@ -43,9 +43,9 @@ import { playgroundMoodLabels, playgroundMoodOptions, setPlaygroundMood, usePlay
 import { defaultSidebarOptions, setSidebarOptions, useSidebarOptions, type SidebarOptions } from "@/components/sidebar-options";
 
 const moodNotes: Record<ConsciaMood, string> = {
-  current: "No attribute; the package calls it current. Bordered white cards on a grey canvas, uppercase labels. With the shell options at Auto, the header runs across the top and the sidebar stays flush below it.",
-  balanced: "data-mood=\"balanced\". Borderless cards, rounder corners, pill badges, larger titles and light metric values. The sidebar turns burgundy, floats, and runs the full height with the brand at its top; the header turns transparent until you scroll.",
-  airy: "data-mood=\"airy\". Everything in Balanced, plus pill buttons, filled fields, taller rows, more space between sections, a white pill for the active sidebar item, and a header that floats as a pill once you scroll.",
+  current: "Deprecated: balanced replaces it in 2.0. No attribute; the package calls it current. Bordered white cards on a grey canvas, uppercase labels. With the shell options at Auto, the header runs across the top and the sidebar stays flush below it.",
+  balanced: "data-mood=\"balanced\". Borderless cards, rounder corners, pill badges, larger titles and light metric values. The sidebar floats and runs the full height with the brand at its top; the header turns transparent until you scroll.",
+  airy: "data-mood=\"airy\". Everything in Balanced, plus pill buttons, filled fields, taller rows, more space between sections, a solid pill for the active sidebar item, and a header that floats as a pill once you scroll.",
 };
 
 const experiences = [
@@ -81,7 +81,7 @@ export default function MoodsPage() {
   return (
     <PlaygroundPage
       title="Moods"
-      description="Density sets how much fits on a screen; mood sets how open it feels. Airy is the playground default. Switching mood here, or from Mood in the header, sets data-mood on the root and is remembered, so the whole playground follows it, sidebar included. Operational is the bordered look with no mood. The sidebar options below set the shell's props and reset when you leave the page."
+      description="Density sets how much fits on a screen; mood sets how open it feels. Airy is the playground default. Switching mood here, or from Mood in the header, sets data-mood on the root and is remembered, so the whole playground follows it, sidebar included. Balanced is the standard for apps. Operational is the older bordered look with no mood, deprecated and replaced by Balanced in 2.0. The sidebar options below set the shell's props and reset when you leave the page."
       actions={
         <div className="flex flex-wrap items-center gap-2">
           <Tabs variant="segmented" value={mood} onValueChange={(value) => setPlaygroundMood(value as ConsciaMood)}>
@@ -222,7 +222,7 @@ export default function MoodsPage() {
 
       <ExampleSection
         title="Choosing a mood"
-        description="Balanced works as an app-wide default. Use Airy for overview and home pages, onboarding, empty states, and short settings pages. Keep the current look with operational density for the workbench, logs, and long tables."
+        description="Balanced is the standard: set it on the root of every app. Use Airy for overview and home pages, onboarding, empty states, and short settings pages. For the workbench, logs, and long tables, use operational density inside Balanced."
       >
         <ul className="ds-type-ui grid list-disc gap-1 pl-5 text-text-supporting">
           <li>A mood sets spacing and type sizes, so it wins over a density preset on the same element.</li>
