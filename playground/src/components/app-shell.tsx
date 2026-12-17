@@ -150,7 +150,7 @@ export function AppShell({ children, version }: { children: ReactNode; version: 
               v{version}
             </Badge>
             <Popover>
-              <PopoverTrigger render={<Button variant="ghost" size="sm" aria-label={`Appearance: ${appearance}`} />}>
+              <PopoverTrigger render={<Button variant="ghost" size="sm" className="max-xl:px-2!" aria-label={`Appearance: ${appearance}`} />}>
                 <AppearanceIcon aria-hidden="true" /><span className="hidden xl:inline">Appearance</span>
               </PopoverTrigger>
               <PopoverContent className="max-w-[calc(100vw-2rem)]">
@@ -160,7 +160,7 @@ export function AppShell({ children, version }: { children: ReactNode; version: 
               </PopoverContent>
             </Popover>
             <Popover>
-              <PopoverTrigger render={<Button variant="ghost" size="sm" aria-label={`Mood: ${playgroundMoodLabels[mood]}`} />}>
+              <PopoverTrigger render={<Button variant="ghost" size="sm" className="max-xl:px-2!" aria-label={`Mood: ${playgroundMoodLabels[mood]}`} />}>
                 <Blend aria-hidden="true" /><span className="hidden xl:inline">Mood</span>
               </PopoverTrigger>
               <PopoverContent className="max-w-[calc(100vw-2rem)]">
@@ -176,7 +176,7 @@ export function AppShell({ children, version }: { children: ReactNode; version: 
               </PopoverContent>
             </Popover>
             <Popover>
-              <PopoverTrigger render={<Button variant="ghost" size="sm" aria-label={`Density: ${density}`} />}>
+              <PopoverTrigger render={<Button variant="ghost" size="sm" className="max-xl:px-2!" aria-label={`Density: ${density}`} />}>
                 <Rows3 aria-hidden="true" /><span className="hidden xl:inline">Density</span>
               </PopoverTrigger>
               <PopoverContent className="max-w-[calc(100vw-2rem)]">
