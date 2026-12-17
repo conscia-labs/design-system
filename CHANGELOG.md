@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.9.3 - 2026-12-17
+
+A `Button` rendered by a trigger (`DropdownMenuTrigger`, `DialogTrigger`,
+`PopoverTrigger`, `TooltipTrigger`, `SheetTrigger`, `SidebarTrigger` and the
+like) is now a pill in airy, like every other button. The trigger replaced the
+button's `data-slot`, so the mood's button styles never reached it and it kept
+the smaller radius next to the pills around it.
+
+### Upgrading from 1.9.2
+
+No export is removed or renamed.
+
+- Remove any app CSS that rounded trigger-rendered buttons in airy.
+- Expect to replace visual snapshots of trigger buttons and icon buttons in
+  airy.
+
+### Fixed
+
+- **Trigger-rendered buttons get the airy pill shape, padding, easing and
+  hover lift.** `Button` now sets `data-button-size` (`default`, `sm`, `lg` or
+  `icon`), which a trigger leaves in place, and the moods style buttons
+  through it. `data-slot="button"` is unchanged.
+- **Icon buttons stay square in airy.** They no longer take the airy side
+  padding that made them wider than tall.
+- **The `PageHeader` `action` link is a pill in airy**, like the button
+  beside it.
+
 ## 1.9.2 - 2026-12-16
 
 Moods become the standard way to style an app, with balanced as the default,

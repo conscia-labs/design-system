@@ -1231,7 +1231,7 @@
   border-bottom-color: var(--border-subtle);
 }
 
-:is([data-mood="balanced"], [data-mood="airy"]) [data-slot="button"] {
+:is([data-mood="balanced"], [data-mood="airy"]) [data-button-size] {
   transition-timing-function: var(--ds-ease-playful);
 }
 
@@ -1240,8 +1240,12 @@
   transition-timing-function: var(--ds-ease-playful);
 }
 
-[data-mood="airy"] [data-slot="button"] {
+[data-mood="airy"] [data-button-size] {
   border-radius: var(--ds-radius-pill);
+}
+
+/* Icon buttons keep their square size. */
+[data-mood="airy"] [data-button-size]:not([data-button-size="icon"]) {
   padding-inline: var(--ds-control-padding-x);
 }
 
@@ -1276,7 +1280,7 @@
     translate: 0 -2px;
   }
 
-  [data-mood="airy"] [data-slot="button"]:not(:disabled):hover {
+  [data-mood="airy"] [data-button-size]:not(:disabled):hover {
     transform: translateY(-1px);
   }
 }

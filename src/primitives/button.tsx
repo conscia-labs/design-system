@@ -74,6 +74,9 @@ function Button({
   });
   const defaultProps = {
     "data-slot": "button",
+    // Triggers that render a Button replace its data-slot with their own, so
+    // moods style buttons through this attribute instead.
+    "data-button-size": size ?? "default",
     className: classNames,
     ...(render ? {} : { type: type ?? "button" }),
     ...props,
