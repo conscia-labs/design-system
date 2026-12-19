@@ -199,17 +199,16 @@ test.describe("interaction baseline", () => {
     await page.getByRole("button", { name: "dark", exact: true }).click();
     await expect(page.getByRole("button", { name: "dark", exact: true })).toHaveAttribute("aria-pressed", "true");
     await page.keyboard.press("Escape");
-    await page.getByRole("button", { name: /^Density: / }).click();
-    await page.getByRole("button", { name: "compact", exact: true }).click();
-    await expect(page.getByRole("button", { name: "compact", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: /^Mood: / }).click();
+    await page.getByRole("tab", { name: "Operational", exact: true }).click();
     await page.keyboard.press("Escape");
     await expect(page.locator("html")).toHaveAttribute("data-appearance", "dark");
-    await expect(page.locator("html")).toHaveAttribute("data-density", "compact");
+    await expect(page.locator("html")).toHaveAttribute("data-mood", "operational");
     await expect(page.locator("html")).toHaveClass(/dark/);
 
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-appearance", "dark");
-    await expect(page.locator("html")).toHaveAttribute("data-density", "compact");
+    await expect(page.locator("html")).toHaveAttribute("data-mood", "operational");
 
     await page.evaluate(() => {
       localStorage.setItem("conscia-appearance", "system");

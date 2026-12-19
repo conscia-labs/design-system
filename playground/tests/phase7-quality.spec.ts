@@ -205,16 +205,17 @@ test.describe("Playground navigation and discovery", () => {
     await page.keyboard.press("Escape");
     await expect(page.getByRole("button", { name: "Appearance: dark", exact: true })).toBeFocused();
 
-    await page.getByRole("button", { name: "Density: comfortable", exact: true }).click();
-    await expectNoAxeViolations(page, "mobile density controls");
-    await page.getByRole("button", { name: "compact", exact: true }).click();
-    await expect(page.locator("html")).toHaveAttribute("data-density", "compact");
-    await expectNoDocumentOverflow(page, "mobile density popover");
+    // Mood replaced density as the second header preference.
+    await page.getByRole("button", { name: "Mood: Airy", exact: true }).click();
+    await expectNoAxeViolations(page, "mobile mood controls");
+    await page.getByRole("tab", { name: "Operational", exact: true }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-mood", "operational");
+    await expectNoDocumentOverflow(page, "mobile mood popover");
     await page.keyboard.press("Escape");
     await page.getByRole("link", { name: /Button Actions/ }).click();
     await expect(page.getByRole("heading", { name: "Button", exact: true })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-appearance", "dark");
-    await expect(page.locator("html")).toHaveAttribute("data-density", "compact");
+    await expect(page.locator("html")).toHaveAttribute("data-mood", "operational");
   });
 
   test("catalog filters public exports and recovers from an empty result", async ({ page }) => {
@@ -252,7 +253,7 @@ test.describe("Playground navigation and discovery", () => {
     await expect(page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "All components" })).toHaveAttribute("aria-current", "page");
     await page.getByRole("button", { name: "Toggle navigation", exact: true }).click();
     await expect(page.getByRole("button", { name: "Appearance: light", exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Density: comfortable", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Mood: Airy", exact: true })).toBeVisible();
     await page.getByRole("navigation", { name: "On this page" }).getByRole("link", { name: "Usage" }).click();
     await expect(page).toHaveURL(/#usage$/);
     await page.getByRole("navigation", { name: "Component browsing" }).getByRole("link", { name: "Card" }).click();
