@@ -14,7 +14,7 @@ import {
   BrandWordmark, Button, Card, CardContent, CardDescription, CardFooter, CardHeader,
   CardTitle, Checkbox, CodeBlock, Collapsible, CollapsibleContent, CollapsibleTrigger,
   ConsciaButton, DailyVolumeChart, DataPanel, DataPanelContent, DataPanelFooter, DataPanelHeader, DataTable,
-  DateTimeField, DensityControl, Disclosure, Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FilterBar,
+  DateTimeField, Disclosure, MoodControl, Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FilterBar,
   FilterChip, FormSelect, IconButton, IdentityRow, Input, InventoryDesktop, InventoryMobile,
   InventorySurface, LabeledSwitch, LoadingButton, MetricCard, MetricTrend, NavigationTab,
   NavigationTabs, NavigationTabsList, PageHeader, PageToolbar, Popover, PopoverContent,
@@ -99,7 +99,7 @@ function ComponentDemo({ slug }: { slug: string }) {
     case "state-and-feedback":
       return <div className="grid gap-4 lg:grid-cols-2"><StateView className="rounded-[var(--ds-radius-surface)] border bg-surface" icon={<Search />} title="No matching resources" description="Adjust your filters or try another search term." action={<Button variant="outline">Clear search</Button>} /><StateView size="compact" className="rounded-[var(--ds-radius-surface)] border bg-surface" icon={<Search />} title="No alerts" description="Compact empty states fit inside sections and tabs." /></div>;
     case "filters-and-preferences":
-      return <div className={`${surface} grid gap-5`}><FilterBar onClearAll={() => setFilters([])}>{filters.includes("Status") ? <FilterChip label="Status" value="Connected" onRemove={() => setFilters([])} /> : null}</FilterBar><Separator /><div className="flex flex-wrap gap-6"><AppearanceControl /><DensityControl /></div></div>;
+      return <div className={`${surface} grid gap-5`}><FilterBar onClearAll={() => setFilters([])}>{filters.includes("Status") ? <FilterChip label="Status" value="Connected" onRemove={() => setFilters([])} /> : null}</FilterBar><Separator /><div className="flex flex-wrap gap-6"><AppearanceControl /><MoodControl defaultMood="airy" /></div></div>;
     case "workbench":
       return <WorkbenchShell className="grid min-h-72 overflow-hidden rounded-[var(--ds-radius-surface)] border bg-surface md:grid-cols-[4rem_13rem_minmax(0,1fr)_13rem]"><WorkbenchRail variant="global" className="border-r bg-brand p-3 text-brand-foreground"><BrandIcon className="size-6 text-brand-foreground dark:text-brand-foreground" /></WorkbenchRail><WorkbenchRail variant="secondary" className="border-r p-3"><WorkbenchSection><WorkbenchSectionHeader title="Resources" metadata="3" /><ResourceRow selected className="mt-3"><ResourceRowIcon><Box /></ResourceRowIcon><ResourceRowContent><ResourceRowTitle>AI models</ResourceRowTitle><ResourceRowMeta>5 available</ResourceRowMeta></ResourceRowContent></ResourceRow></WorkbenchSection></WorkbenchRail><WorkbenchMain className="p-5"><h3 className="ds-type-section-title">Primary work area</h3><p className="mt-2 text-sm text-text-supporting">Focused tools and content.</p></WorkbenchMain><WorkbenchInspector className="border-l p-4"><WorkbenchInspectorSection label="Details"><ResourceRowDescription>Contextual metadata.</ResourceRowDescription></WorkbenchInspectorSection></WorkbenchInspector></WorkbenchShell>;
     case "content-helpers": {

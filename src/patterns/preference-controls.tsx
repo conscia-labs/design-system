@@ -8,15 +8,20 @@ import {
   densityOptions,
   appearanceStorageKey,
   densityStorageKey,
+  moodOptions,
+  moodStorageKey,
+  userMoodOptions,
   getConsciaPreferenceBootstrapScript,
   type ConsciaAppearance,
   type ConsciaDensity,
+  type ConsciaMood,
 } from "../foundation/preferences";
 import { SegmentedControl, SegmentedControlItem } from "../primitives/segmented-control";
 import { cn } from "../primitives/utils";
 
 const APPEARANCE_KEY = appearanceStorageKey;
 const DENSITY_KEY = densityStorageKey;
+const MOOD_KEY = moodStorageKey;
 const PREFERENCE_EVENT = "conscia-preferences";
 const volatilePreferences = new Map<string, string>();
 
@@ -91,11 +96,14 @@ function useConsciaPreferences() {
     densityOptions,
   );
 
-  return { appearance, density };
+  // "current" until the person picks a mood; the app's own data-mood stands until then.
+  const mood = useStoredPreference<ConsciaMood>(MOOD_KEY, "current", moodOptions);
+
+  return { appearance, density, mood };
 }
 
 function DesignSystemPreferenceSync() {
-  const { appearance, density } = useConsciaPreferences();
+  const { appearance, density, mood } = useConsciaPreferences();
 
   React.useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -105,12 +113,13 @@ function DesignSystemPreferenceSync() {
         appearance,
         density,
         media.matches,
+        mood,
       );
 
     sync();
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
-  }, [appearance, density]);
+  }, [appearance, density, mood]);
 
   return null;
 }
@@ -138,6 +147,22 @@ function AppearanceControl({ className }: { className?: string }) {
   );
 }
 
+/** Lets a person pick the mood. `defaultMood` is the app's own mood, shown until they choose. */
+function MoodControl({ className, defaultMood = "balanced" }: { className?: string; defaultMood?: Exclude<ConsciaMood, "current"> }) {
+  const { mood } = useConsciaPreferences();
+
+  return (
+    <PreferenceSegments
+      className={className}
+      label="Mood"
+      value={mood === "current" ? defaultMood : mood}
+      values={userMoodOptions}
+      onChange={(value) => writePreference(MOOD_KEY, value)}
+    />
+  );
+}
+
+/** @deprecated Use `MoodControl`. Removed in 2.0. */
 function DensityControl({ className }: { className?: string }) {
   const { density } = useConsciaPreferences();
 
@@ -152,11 +177,11 @@ function DensityControl({ className }: { className?: string }) {
   );
 }
 
-function DesignPreferenceControls({ className }: { className?: string }) {
+function DesignPreferenceControls({ className, defaultMood }: { className?: string; defaultMood?: Exclude<ConsciaMood, "current"> }) {
   return (
     <div className={cn("flex flex-col gap-3 text-sm", className)}>
       <AppearanceControl />
-      <DensityControl />
+      <MoodControl defaultMood={defaultMood} />
     </div>
   );
 }
@@ -204,5 +229,6 @@ export {
   DesignPreferenceControls,
   DesignSystemPreferenceScript,
   DesignSystemPreferenceSync,
+  MoodControl,
   useConsciaPreferences,
 };

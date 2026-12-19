@@ -39,7 +39,7 @@ async function setDeterministicPreferences(
     localStorage.setItem("conscia-density", nextDensity);
     localStorage.setItem("conscia-appearance:v1", nextAppearance);
     localStorage.setItem("conscia-density:v1", nextDensity);
-    localStorage.setItem("conscia-playground-mood:v1", nextMood);
+    localStorage.setItem("conscia-mood:v1", nextMood);
   }, { appearance, density, mood });
   await page.emulateMedia({ colorScheme: appearance });
 }

@@ -50,13 +50,12 @@ Set shared preferences on the document root:
 <html
   lang="en"
   data-appearance="system"
-  data-density="comfortable"
+  data-mood="balanced"
   suppressHydrationWarning
 >
 ```
 
-Supported appearance values are `light`, `dark`, and `system`. Supported
-density values are `comfortable`, `compact`, and `operational`.
+Supported appearance values are `light`, `dark`, and `system`.
 
 `data-mood` values are `operational`, `balanced` and `airy`: one look at
 three amounts of room. Put `data-mood="balanced"` on
@@ -185,8 +184,9 @@ playground route for each family.
   owns a panel.
 - Use `Progress` for a running task and `ValueMeter` for a static measurement.
 - Use `ConfirmationDialog` or `AlertDialog` only for consequential decisions.
-- Use `operational` density for information-heavy administration, inventory,
-  and workspace surfaces. Keep `comfortable` for general-purpose product UI.
+- Do not use `data-density` or `DensityControl` in new code: density is
+  deprecated. Offer `MoodControl` (or `DesignPreferenceControls`) so people
+  can pick operational, balanced or airy.
 - Use `data-mood="balanced"` on the root of every app. Use `data-mood="airy"`
   for overview, onboarding, empty-state, and short settings pages, never for
   the workbench, logs, or long tables; those use `data-mood="operational"`.
@@ -298,7 +298,7 @@ the app only if the product calls for that.
 
 Use the optional quiet sidebar treatment for lower-contrast product surfaces.
 It works with `variant="auto" | "light" | "dark"` and keeps appearance and
-density preferences in control:
+mood preferences in control:
 
 ```tsx
 <AppSidebar variant="auto" treatment="quiet">

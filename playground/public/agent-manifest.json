@@ -25,11 +25,13 @@
       "category": "Foundation",
       "family": "Moods",
       "slug": "moods",
-      "description": "Balanced and airy presets that open up spacing, corners, and type for overview and onboarding screens.",
+      "description": "Operational, balanced and airy: one look at three amounts of room, stored as a personal preference.",
       "route": "/moods",
       "exports": [
         "moodOptions",
-        "moodProps"
+        "moodProps",
+        "moodStorageKey",
+        "userMoodOptions"
       ]
     },
     {
@@ -487,6 +489,7 @@
         "DesignSystemPreferenceScript",
         "DesignSystemPreferenceSync",
         "FilterBar",
+        "MoodControl",
         "useConsciaPreferences"
       ]
     },

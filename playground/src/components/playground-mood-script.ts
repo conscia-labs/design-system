@@ -5,7 +5,8 @@ import type { ConsciaMood } from "@conscia-labs/design-system";
  * look with no data-mood, kept as a stored value for tests. It is stored per browser
  * and applied before paint by ThemeScript, so the shell never flashes.
  */
-export const playgroundMoodStorageKey = "conscia-playground-mood:v1";
+/* The package's moodStorageKey, so the header, MoodControl and DesignSystemPreferenceSync share one stored mood. */
+export const playgroundMoodStorageKey = "conscia-mood:v1";
 export const defaultPlaygroundMood: ConsciaMood = "airy";
 
 /** Header and Moods page order: roomiest first. */

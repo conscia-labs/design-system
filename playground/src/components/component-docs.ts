@@ -213,9 +213,9 @@ const guidance: Record<string, ComponentGuidance> = {
     ],
   },
   "filters-and-preferences": {
-    whenToUse: "Use FilterBar for removable applied criteria and preference controls for design-system-wide appearance and density.",
+    whenToUse: "Use FilterBar for removable applied criteria and preference controls for design-system-wide appearance and mood.",
     accessibility: "Filter removal actions must identify the filter. Preference labels should communicate the resulting mode.",
-    options: [{ name: "preference", values: "appearance · density", guidance: "Preferences persist at the root so overlays and portals inherit them." }],
+    options: [{ name: "preference", values: "appearance · mood", guidance: "Preferences persist at the root so overlays and portals inherit them." }],
   },
   workbench: {
     whenToUse: "Use for dense tools with stable global and secondary rails, a primary work area, and optional contextual inspection.",

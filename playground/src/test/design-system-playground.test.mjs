@@ -143,7 +143,11 @@ test("playground display controls live in the header", () => {
   const shell = read("../components/app-shell.tsx");
 
   assert.match(shell, /<AppearanceControl /);
-  assert.match(shell, /<DensityControl /);
+  // Mood replaced density as the second display preference.
+  assert.doesNotMatch(shell, /DensityControl/);
+  assert.match(shell, /aria-label="Mood"/);
+  assert.match(read("../components/playground-mood-script.ts"), /playgroundMoodStorageKey = "conscia-mood:v1"/);
+  assert.match(read("../../../src/foundation/preferences.ts"), /moodStorageKey = "conscia-mood:v1"/);
   assert.doesNotMatch(shell, /<DesignPreferenceControls/);
 });
 

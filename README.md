@@ -71,16 +71,27 @@ Applications that do not run Tailwind should use the precompiled bundle instead:
 Do not import `standalone.css` in a Tailwind application. Its preflight and
 utilities would compete with the application's generated CSS.
 
-Set shared appearance and density preferences on the document root:
+Set the appearance and the app's default mood on the document root:
 
 ```tsx
 <html
   lang="en"
   data-appearance="system"
-  data-density="comfortable"
+  data-mood="balanced"
   suppressHydrationWarning
 >
 ```
+
+Mood is a personal preference, like appearance. `MoodControl` (also inside
+`DesignPreferenceControls`) lets a person pick operational, balanced or airy;
+the choice is stored under `conscia-mood:v1` and applied before paint by
+`DesignSystemPreferenceScript`, over the default on the root. Pass
+`defaultMood` when the app's default is not balanced.
+
+Density (`data-density`, `DensityControl`, `densityOptions`,
+`densityStorageKey`) is deprecated and removed in 2.0. A stored density keeps
+applying until the person picks a mood. Replace `compact` and `operational`
+density with `data-mood="operational"`.
 
 Appearance values are `light`, `dark`, and `system`. Density values are
 `comfortable`, `compact`, and `operational`.
@@ -102,7 +113,7 @@ also sets `bg-canvas`:
 
 Running with no `data-mood` (the older bordered look, `"current"` in
 `ConsciaMood`) is deprecated. It keeps working in 1.x; in 2.0 an app with no
-mood gets balanced. A mood wins over a density preset on the same element.
+mood gets balanced.
 
 Fields are borderless fills in every mood and without one. Focus is a 2px
 ring in `--focus` inside the field; an invalid field shows the same ring in

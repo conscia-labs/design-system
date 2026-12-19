@@ -2,8 +2,9 @@
 
 ## 1.10.0 - 2026-12-19
 
-The three moods become one look at three amounts of room, and fields lose
-their borders everywhere. Airy had drifted into its own style (pill buttons,
+The three moods become one look at three amounts of room, mood becomes a
+personal preference that replaces density, and fields lose their borders
+everywhere. Airy had drifted into its own style (pill buttons,
 a black pill in the sidebar); the parts people liked now belong to every mood.
 
 ### Upgrading from 1.9.2
@@ -21,14 +22,23 @@ No export is removed or renamed.
   balanced's light grey, and the scrolled header is a band; set the
   `--ds-app-header-scrolled-*` tokens to float it again.
 - **Dense surfaces:** use `data-mood="operational"` in place of running with
-  no mood.
+  no mood, and in place of `compact` or `operational` density.
+- **Preference pickers:** `DesignPreferenceControls` now shows Appearance and
+  Mood. Apps that render `DensityControl` themselves should swap it for
+  `MoodControl`. A person's stored density keeps applying until they pick a
+  mood; after that the density preset is ignored.
 
 ### Added
 
 - **`data-mood="operational"`.** Balanced, tightened: smaller titles and
   metric values, shorter rows and controls, less padding. `"operational"` is
-  added to `ConsciaMood`, `moodOptions`, and `moodProps`. It is separate from
-  `data-density="operational"`.
+  added to `ConsciaMood`, `moodOptions`, and `moodProps`. It carries the
+  smaller text of the dense presets it replaces.
+- **Mood as a stored preference.** `MoodControl`, `moodStorageKey`
+  (`conscia-mood:v1`) and `userMoodOptions`. `useConsciaPreferences` returns
+  `mood`, `applyConsciaPreferences` takes it as an optional fifth argument,
+  and the bootstrap script applies a stored mood before paint. Until a person
+  chooses, the app's own `data-mood` stands.
 
 ### Changed
 
@@ -44,6 +54,12 @@ No export is removed or renamed.
   values, taller rows and fields, wider buttons, and more space. Its canvas,
   radii, button shape, eyebrow, hover motion, sidebar colours and scrolled
   header (a frosted band, no longer a floating pill) now match balanced.
+
+### Deprecated
+
+- **Density.** `data-density`, `ConsciaDensity`, `densityOptions`,
+  `densityStorageKey` and `DensityControl` keep working in 1.x and are
+  removed in 2.0. Moods cover the same range.
 
 ## 1.9.2 - 2026-12-16
 

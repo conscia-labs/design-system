@@ -11,7 +11,9 @@ import {
 } from "../patterns/preference-controls";
 import {
   appearanceStorageKey,
+  applyConsciaPreferences,
   densityStorageKey,
+  moodStorageKey,
   getConsciaPreferenceBootstrapScript,
 } from "../foundation/preferences";
 import { Button } from "../primitives/button";
@@ -29,6 +31,18 @@ describe("production hardening", () => {
 
     render(<PreferenceProbe />);
     expect(screen.getByText("dark:compact")).toBeTruthy();
+  });
+
+  it("applies a stored mood over the app's own and drops the density preset", () => {
+    const root = document.createElement("html");
+    root.dataset.mood = "balanced";
+
+    applyConsciaPreferences(root, "light", "compact");
+    expect([root.dataset.mood, root.dataset.density]).toEqual(["balanced", "compact"]);
+
+    applyConsciaPreferences(root, "light", "compact", false, "operational");
+    expect([root.dataset.mood, root.dataset.density]).toEqual(["operational", "comfortable"]);
+    expect(getConsciaPreferenceBootstrapScript()).toContain(moodStorageKey);
   });
 
   it("keeps ConfirmationDialog triggers valid and closes after confirmation", async () => {

@@ -946,6 +946,19 @@
   --ds-sidebar-group-gap: 0.375rem;
   --ds-sidebar-float-inset: 0.375rem;
   --ds-app-header-height: 3.25rem;
+  --ds-sidebar-label-gap: 0.25rem;
+  --ds-body: 0.8125rem;
+  --ds-metadata: 0.75rem;
+  --ds-body-line-height: 1.45;
+  --ds-ui-text-size: 0.8125rem;
+  --ds-ui-line-height: 1.125rem;
+  --ds-navigation-label-size: 0.8125rem;
+  --ds-navigation-label-line-height: 1.125rem;
+  --ds-control-text-size: 0.8125rem;
+  --ds-control-text-line-height: 1.125rem;
+  --ds-button-text-size: 0.8125rem;
+  --ds-button-text-line-height: 1.125rem;
+  --ds-menu-item-line-height: 1.0625rem;
 }
 
 [data-mood="airy"] {

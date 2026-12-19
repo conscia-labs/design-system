@@ -3,13 +3,13 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BarChart3, BookOpen, Boxes, Blend, Component, ExternalLink, Gauge, LayoutDashboard, Monitor, Moon, PanelLeft, PanelsLeftBottom, Rows3, Search, Shapes, Sparkles, Sun, Type } from "lucide-react";
+import { BarChart3, BookOpen, Boxes, Blend, Component, ExternalLink, Gauge, LayoutDashboard, Monitor, Moon, PanelLeft, PanelsLeftBottom, Search, Shapes, Sparkles, Sun, Type } from "lucide-react";
 
 import {
   AppHeader, AppHeaderActions, AppHeaderBrand, AppHeaderSearch, AppHeaderStart,
   AppShell as DesignAppShell, AppSidebar, AppSidebarContent, AppSidebarFooter, AppSidebarHeader,
   AppearanceControl, Badge, BrandLockup, Button, CommandPalette, Tabs, TabsList, TabsTrigger, type ConsciaMood,
-  DensityControl, DesignSystemPreferenceSync, useConsciaPreferences,
+  DesignSystemPreferenceSync, useConsciaPreferences,
   Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger,
   IconButton, MainRegion, PageFrame, ShortcutHint, SidebarNavigation, SidebarTrigger,
   type SidebarNavigationEntry, type SidebarNavigationItem, type SidebarNavigationLinkProps,
@@ -59,7 +59,7 @@ export function AppShell({ children, version }: { children: ReactNode; version: 
   const pathname = usePathname();
   const router = useRouter();
   const [commandOpen, setCommandOpen] = useState(false);
-  const { appearance, density } = useConsciaPreferences();
+  const { appearance } = useConsciaPreferences();
   const mood = usePlaygroundMood();
   const sidebar = useSidebarOptions();
   const AppearanceIcon = appearance === "dark" ? Moon : appearance === "light" ? Sun : Monitor;
@@ -165,7 +165,7 @@ export function AppShell({ children, version }: { children: ReactNode; version: 
               </PopoverTrigger>
               <PopoverContent className="max-w-[calc(100vw-2rem)]">
                 <PopoverTitle>Mood</PopoverTitle>
-                <PopoverDescription className="mt-1 mb-4">Airy is the default. Operational is the bordered look for dense, working screens.</PopoverDescription>
+                <PopoverDescription className="mt-1 mb-4">One look at three amounts of room. Your choice is remembered.</PopoverDescription>
                 <Tabs variant="segmented" value={mood} onValueChange={(value) => setPlaygroundMood(value as ConsciaMood)}>
                   <TabsList aria-label="Mood">
                     {playgroundMoodOptions.map((option) => (
@@ -173,16 +173,6 @@ export function AppShell({ children, version }: { children: ReactNode; version: 
                     ))}
                   </TabsList>
                 </Tabs>
-              </PopoverContent>
-            </Popover>
-            <Popover>
-              <PopoverTrigger render={<Button variant="ghost" size="sm" aria-label={`Density: ${density}`} />}>
-                <Rows3 aria-hidden="true" /><span className="hidden xl:inline">Density</span>
-              </PopoverTrigger>
-              <PopoverContent className="max-w-[calc(100vw-2rem)]">
-                <PopoverTitle>Density</PopoverTitle>
-                <PopoverDescription className="mt-1 mb-4">Adjust control sizing and spacing across the examples.</PopoverDescription>
-                <DensityControl className="[&_legend]:sr-only" />
               </PopoverContent>
             </Popover>
           </AppHeaderActions>
