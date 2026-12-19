@@ -7,6 +7,7 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
   useReactTable,
+  type CellContext,
   type ColumnDef,
   type PaginationState,
   type Row,
@@ -75,6 +76,35 @@ type DataTableProps<TData> = {
   empty?: React.ReactNode;
   className?: string;
 };
+
+type ColumnMeta<TData> = {
+  className?: string;
+  label?: string;
+  renderCell?: (row: Row<TData>) => React.ReactNode;
+};
+
+/**
+ * Every body cell renders through this one component. TanStack mounts a cell
+ * function as a component, so an inline function would be a new component type
+ * whenever the caller passes new columns or row actions, and React would remount
+ * the cell and lose its state (an open dialog, focus).
+ */
+function DataTableCellContent<TData>({ row, column }: CellContext<TData, unknown>) {
+  const meta = column.columnDef.meta as ColumnMeta<TData> | undefined;
+  return <>{meta?.renderCell?.(row)}</>;
+}
+
+/** Links, buttons and form controls inside a cell, and portalled menus or dialogs opened from it, handle their own clicks. */
+const cellControlSelector =
+  "a[href], button, input, select, textarea, label, [role='button'], [role='checkbox'], [role='switch'], [role='menuitem'], [role='option']";
+
+function clickBelongsToControl(event: React.MouseEvent<HTMLElement>) {
+  const row = event.currentTarget;
+  const target = event.target as Element;
+  if (!row.contains(target)) return true;
+  const control = target.closest(cellControlSelector);
+  return control !== null && control !== row && row.contains(control);
+}
 
 function DataTable<TData>({
   data,
@@ -149,23 +179,30 @@ function DataTable<TData>({
       ...(column.accessor ? { accessorFn: column.accessor } : {}),
       enableSorting: column.sortable ?? false,
       header: () => column.header,
-      cell: ({ row }: { row: Row<TData> }) => column.cell(row.original),
-      meta: { className: column.className, label: typeof column.header === "string" ? column.header : column.id },
+      cell: DataTableCellContent,
+      meta: {
+        className: column.className,
+        label: typeof column.header === "string" ? column.header : column.id,
+        renderCell: (row) => column.cell(row.original),
+      } satisfies ColumnMeta<TData>,
     })));
     if (rowActions) {
       result.push({
         id: "actions",
         enableSorting: false,
         header: "Actions",
-        cell: ({ row }) => (
-          <div
-            onClick={(event) => event.stopPropagation()}
-            onKeyDown={(event) => event.stopPropagation()}
-          >
-            {rowActions(row.original)}
-          </div>
-        ),
-        meta: { className: "w-12 text-right" },
+        cell: DataTableCellContent,
+        meta: {
+          className: "w-12 text-right",
+          renderCell: (row) => (
+            <div
+              onClick={(event) => event.stopPropagation()}
+              onKeyDown={(event) => event.stopPropagation()}
+            >
+              {rowActions(row.original)}
+            </div>
+          ),
+        } satisfies ColumnMeta<TData>,
       });
     }
     return result;
@@ -286,8 +323,9 @@ function DataTable<TData>({
                   tabIndex={rowClickable ? 0 : undefined}
                   aria-label={rowClickable ? getRowLabel?.(row.original) ?? row.id : undefined}
                   className={cn(rowClickable && "outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring")}
-                  onClick={() => {
-                    if (rowClickable) onRowClick?.(row.original);
+                  onClick={(event) => {
+                    if (!rowClickable || clickBelongsToControl(event)) return;
+                    onRowClick?.(row.original);
                   }}
                   onKeyDown={(event) => {
                     // Keys pressed on a checkbox, link or menu inside the row belong to that control.

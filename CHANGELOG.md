@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.10.1 - 2026-12-19
+
+`DataTable` fixes for row clicks and cell state. No API changes.
+
+- A click on a link, button or form control inside a cell, or in a menu or
+  dialog opened from one, no longer also fires `onRowClick`. Before, a link in
+  a clickable row followed the link and opened the row. Apps that stopped
+  those clicks themselves can remove that code.
+- Cells and row actions keep their state when the caller passes new
+  `columns` or `rowActions` functions, as inline definitions do on every
+  render. Before, every cell remounted: an open confirmation in a row closed
+  as soon as its request set a pending state, and focus fell back to the page.
+
 ## 1.10.0 - 2026-12-19
 
 The three moods become one look at three amounts of room, mood becomes a
