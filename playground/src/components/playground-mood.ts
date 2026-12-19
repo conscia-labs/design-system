@@ -10,7 +10,7 @@ export { playgroundMoodLabels, playgroundMoodOptions } from "@/components/playgr
 const listeners = new Set<() => void>();
 
 function isMood(value: string | null): value is ConsciaMood {
-  return value === "airy" || value === "balanced" || value === "current";
+  return value === "airy" || value === "balanced" || value === "operational" || value === "current";
 }
 
 export function readPlaygroundMood(): ConsciaMood {

@@ -1,5 +1,50 @@
 # Changelog
 
+## 1.10.0 - 2026-12-19
+
+The three moods become one look at three amounts of room, and fields lose
+their borders everywhere. Airy had drifted into its own style (pill buttons,
+a black pill in the sidebar); the parts people liked now belong to every mood.
+
+### Upgrading from 1.9.2
+
+No export is removed or renamed.
+
+- **Every app:** fields are now borderless fills with a 2px focus ring, with
+  or without a mood. Delete local field border and focus overrides, and
+  expect to replace visual snapshots that capture a field.
+- **`--ds-field-focus-ring` no longer does anything.** Remove it where you set
+  it; the focus ring takes `--focus`.
+- **Airy apps:** buttons, cards and fields take balanced's radii, the eyebrow
+  loses its pill, and the active sidebar item is a tint, not a solid pill.
+  Set `AppSidebar activeStyle="solid"` to keep the pill. The canvas is
+  balanced's light grey, and the scrolled header is a band; set the
+  `--ds-app-header-scrolled-*` tokens to float it again.
+- **Dense surfaces:** use `data-mood="operational"` in place of running with
+  no mood.
+
+### Added
+
+- **`data-mood="operational"`.** Balanced, tightened: smaller titles and
+  metric values, shorter rows and controls, less padding. `"operational"` is
+  added to `ConsciaMood`, `moodOptions`, and `moodProps`. It is separate from
+  `data-density="operational"`.
+
+### Changed
+
+- **Fields are borderless fills in every mood and without one.** `Input`,
+  `Textarea`, `Select`, `DatePicker`, `SearchableSelect`, `DateTimeField`,
+  `InputGroup`, `NumberField`, `MultiSelect`, and `TagInput` use a translucent
+  fill that reads on canvas and surface alike. A field at rest no longer has
+  a 3:1 edge (WCAG 1.4.11); its fill, label and placeholder identify it.
+- **Field focus is one 2px ring in `--focus`** inside the field, replacing the
+  1px border and faint halo from 1.9.1. An invalid field shows the ring in
+  `--danger`.
+- **Airy differs from balanced in room only:** larger titles and metric
+  values, taller rows and fields, wider buttons, and more space. Its canvas,
+  radii, button shape, eyebrow, hover motion, sidebar colours and scrolled
+  header (a frosted band, no longer a floating pill) now match balanced.
+
 ## 1.9.2 - 2026-12-16
 
 Moods become the standard way to style an app, with balanced as the default,

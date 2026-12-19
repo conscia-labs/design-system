@@ -8,7 +8,7 @@ primitives, and product patterns for operational applications.
 
 > **Package:** available publicly as [`@conscia-labs/design-system`](https://www.npmjs.com/package/@conscia-labs/design-system).
 >
-> **Current release:** `1.9.2` is the latest stable v1 release.
+> **Current release:** `1.10.0` is the latest stable v1 release.
 >
 > **Documentation:** browse the [live design system](https://conscia-labs.github.io/design-system/)
 > for the complete component reference, examples, and usage guidance.
@@ -88,10 +88,11 @@ Appearance values are `light`, `dark`, and `system`. Density values are
 Every app sets a mood. Density sets how much fits; mood sets the spacing,
 corners, borders, and type around it. `balanced` is the standard: put
 `data-mood="balanced"` on the root. It drops card borders and shadows, rounds
-corners, and enlarges titles and metric values. `airy` goes further, with pill
-buttons, filled fields, and taller rows, for overview pages, onboarding, empty
-states, and short settings pages. Set it on a subtree that also sets
-`bg-canvas`:
+corners, and enlarges titles and metric values. The other two moods are the
+same look with a different amount of room: `operational` is tighter, for the
+workbench, logs, and long tables; `airy` is roomier, for overview pages,
+onboarding, empty states, and short settings pages. Set one on a subtree that
+also sets `bg-canvas`:
 
 ```tsx
 <html data-mood="balanced">
@@ -101,9 +102,11 @@ states, and short settings pages. Set it on a subtree that also sets
 
 Running with no `data-mood` (the older bordered look, `"current"` in
 `ConsciaMood`) is deprecated. It keeps working in 1.x; in 2.0 an app with no
-mood gets balanced. A mood wins over a density preset on the same element, so
-for the workbench, logs, and long tables use `operational` density inside
-balanced.
+mood gets balanced. A mood wins over a density preset on the same element.
+
+Fields are borderless fills in every mood and without one. Focus is a 2px
+ring in `--focus` inside the field; an invalid field shows the same ring in
+`--danger`.
 
 On the root, a mood also restyles the `AppShell` sidebar, through three
 options that each follow the mood while left at `auto`:
@@ -113,13 +116,13 @@ options that each follow the mood while left at `auto`:
   <AppSidebar variant="auto" activeStyle="auto"> {/* variant: auto | light | dark | brand; activeStyle: auto | tint | solid */}
 ```
 
-Under a mood, `auto` floats the sidebar and, in airy, makes the active item a
-solid pill. Set any option explicitly to keep it the same in every mood. A
+Under a mood, `auto` floats the sidebar; `activeStyle="solid"` makes the
+active item a solid pill. Set any option explicitly to keep it the same in every mood. A
 mood does not change the sidebar's colour: `variant="auto"` is light in light
 mode and dark in dark mode, and `variant="brand"` is the burgundy sidebar.
 
 `AppShell headerLayout="auto"` lets the header follow the mood too. Without a
-mood the header runs across the top (integrated); under balanced or airy the
+mood the header runs across the top (integrated); under a mood the
 sidebar runs the full height with the brand at its top, and the header turns
 transparent in the content column until the page scrolls (split). See
 [Shell and navigation](docs/shell-navigation.md#a-header-that-follows-the-mood).

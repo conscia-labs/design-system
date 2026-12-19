@@ -44,8 +44,8 @@ where it belongs:
 | `AppHeaderBrand` | Shown | Shown only below `lg`, while the sidebar is a drawer |
 | `AppHeaderTitle` | Shows its children | Shows its children, then the page title once the page heading scrolls under the header |
 
-The mood decides how the scrolled header looks: a frosted band in current and
-balanced, a floating pill in airy. `AppHeader variant` is `auto` by default
+The scrolled header is a frosted band in every mood. Set the
+`--ds-app-header-scrolled-*` tokens to float it as a panel. `AppHeader variant` is `auto` by default
 (a bar where integrated, transparent where split); set `bar` or
 `transparent` to fix it. Inside a split shell the header lines up with
 `--ds-frame-padding-x`; set that variable on the header if your pages use
