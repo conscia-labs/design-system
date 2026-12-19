@@ -7,7 +7,7 @@ personal preference that replaces density, and fields lose their borders
 everywhere. Airy had drifted into its own style (pill buttons,
 a black pill in the sidebar); the parts people liked now belong to every mood.
 
-### Upgrading from 1.9.2
+### Upgrading from 1.9.3
 
 No export is removed or renamed.
 
@@ -20,7 +20,9 @@ No export is removed or renamed.
   loses its pill, and the active sidebar item is a tint, not a solid pill.
   Set `AppSidebar activeStyle="solid"` to keep the pill. The canvas is
   balanced's light grey, and the scrolled header is a band; set the
-  `--ds-app-header-scrolled-*` tokens to float it again.
+  `--ds-app-header-scrolled-*` tokens to float it again. This undoes the pill
+  1.9.3 gave trigger-rendered buttons; they still take the mood's styles
+  through `data-button-size`.
 - **Dense surfaces:** use `data-mood="operational"` in place of running with
   no mood, and in place of `compact` or `operational` density.
 - **Preference pickers:** `DesignPreferenceControls` now shows Appearance and
@@ -60,6 +62,33 @@ No export is removed or renamed.
 - **Density.** `data-density`, `ConsciaDensity`, `densityOptions`,
   `densityStorageKey` and `DensityControl` keep working in 1.x and are
   removed in 2.0. Moods cover the same range.
+
+## 1.9.3 - 2026-12-17
+
+A `Button` rendered by a trigger (`DropdownMenuTrigger`, `DialogTrigger`,
+`PopoverTrigger`, `TooltipTrigger`, `SheetTrigger`, `SidebarTrigger` and the
+like) is now a pill in airy, like every other button. The trigger replaced the
+button's `data-slot`, so the mood's button styles never reached it and it kept
+the smaller radius next to the pills around it.
+
+### Upgrading from 1.9.2
+
+No export is removed or renamed.
+
+- Remove any app CSS that rounded trigger-rendered buttons in airy.
+- Expect to replace visual snapshots of trigger buttons and icon buttons in
+  airy.
+
+### Fixed
+
+- **Trigger-rendered buttons get the airy pill shape, padding, easing and
+  hover lift.** `Button` now sets `data-button-size` (`default`, `sm`, `lg` or
+  `icon`), which a trigger leaves in place, and the moods style buttons
+  through it. `data-slot="button"` is unchanged.
+- **Icon buttons stay square in airy.** They no longer take the airy side
+  padding that made them wider than tall.
+- **The `PageHeader` `action` link is a pill in airy**, like the button
+  beside it.
 
 ## 1.9.2 - 2026-12-16
 

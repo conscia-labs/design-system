@@ -1250,7 +1250,8 @@
   border-bottom-color: var(--border-subtle);
 }
 
-[data-mood] [data-slot="button"] {
+/* data-button-size, not data-slot: a trigger that renders a Button replaces its slot. */
+[data-mood] [data-button-size] {
   transition-timing-function: var(--ds-ease-playful);
 }
 
@@ -1259,7 +1260,8 @@
   transition-timing-function: var(--ds-ease-playful);
 }
 
-[data-mood="airy"] [data-slot="button"] {
+/* Icon buttons keep their square size. */
+[data-mood="airy"] [data-button-size]:not([data-button-size="icon"]) {
   padding-inline: var(--ds-control-padding-x);
 }
 

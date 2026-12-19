@@ -5,6 +5,7 @@ import axe from "axe-core";
 import { describe, expect, it, vi } from "vitest";
 
 import { Button, buttonVariants } from "../primitives/button";
+import { DropdownMenu, DropdownMenuTrigger } from "../primitives/dropdown-menu";
 import { BrandIcon } from "../primitives/brand-icon";
 import { BrandWordmark } from "../primitives/brand-wordmark";
 import { Input } from "../primitives/input";
@@ -87,6 +88,26 @@ describe("Button", () => {
     expect(button.className).toContain("bg-action");
     expect(button.className).toContain("text-action-foreground");
     expect(button.className).toContain("focus-visible:ring");
+  });
+
+  it("stays identifiable as a button when a trigger renders it", () => {
+    render(
+      <>
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<Button />}>Create policy</DropdownMenuTrigger>
+        </DropdownMenu>
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<Button size="icon" aria-label="More actions" />}>
+            <span aria-hidden="true" />
+          </DropdownMenuTrigger>
+        </DropdownMenu>
+      </>,
+    );
+
+    const trigger = screen.getByRole("button", { name: "Create policy" });
+    expect(trigger.getAttribute("data-slot")).toBe("dropdown-menu-trigger");
+    expect(trigger.getAttribute("data-button-size")).toBe("default");
+    expect(screen.getByRole("button", { name: "More actions" }).getAttribute("data-button-size")).toBe("icon");
   });
 
   it("keeps every variant on an explicit semantic foreground", () => {
