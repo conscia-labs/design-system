@@ -10,7 +10,7 @@ export { playgroundMoodLabels, playgroundMoodOptions } from "@/components/playgr
 const listeners = new Set<() => void>();
 
 function isMood(value: string | null): value is ConsciaMood {
-  return value === "airy" || value === "balanced" || value === "current";
+  return value === "airy" || value === "balanced" || value === "operational" || value === "current";
 }
 
 export function readPlaygroundMood(): ConsciaMood {
@@ -33,7 +33,8 @@ export function setPlaygroundMood(mood: ConsciaMood) {
     localStorage.setItem(playgroundMoodStorageKey, mood);
   } catch {}
   applyMood(mood);
-  listeners.forEach((listener) => listener());
+  // Tells the package's preference store, which shares this key.
+  window.dispatchEvent(new Event("conscia-preferences"));
 }
 
 function subscribe(listener: () => void) {
@@ -44,10 +45,13 @@ function subscribe(listener: () => void) {
     applyMood(readPlaygroundMood());
     listener();
   };
+  // The package's MoodControl writes the same key and announces it with this event.
   window.addEventListener("storage", onStorage);
+  window.addEventListener("conscia-preferences", listener);
   return () => {
     listeners.delete(listener);
     window.removeEventListener("storage", onStorage);
+    window.removeEventListener("conscia-preferences", listener);
   };
 }
 

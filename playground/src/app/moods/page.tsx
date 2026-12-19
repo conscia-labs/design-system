@@ -44,8 +44,9 @@ import { defaultSidebarOptions, setSidebarOptions, useSidebarOptions, type Sideb
 
 const moodNotes: Record<ConsciaMood, string> = {
   current: "Deprecated: balanced replaces it in 2.0. No attribute; the package calls it current. Bordered white cards on a grey canvas, uppercase labels. With the shell options at Auto, the header runs across the top and the sidebar stays flush below it.",
+  operational: "data-mood=\"operational\". Balanced, tightened: smaller titles and metric values, shorter rows and controls, less padding. For workbenches, logs, and long tables.",
   balanced: "data-mood=\"balanced\". Borderless cards, rounder corners, pill badges, larger titles and light metric values. The sidebar floats and runs the full height with the brand at its top; the header turns transparent until you scroll.",
-  airy: "data-mood=\"airy\". Everything in Balanced, plus pill buttons, filled fields, taller rows, more space between sections, a solid pill for the active sidebar item, and a header that floats as a pill once you scroll.",
+  airy: "data-mood=\"airy\". Balanced with more room: larger titles and metric values, taller rows and fields, wider buttons, and more space between sections.",
 };
 
 const experiences = [
@@ -222,7 +223,7 @@ export default function MoodsPage() {
 
       <ExampleSection
         title="Choosing a mood"
-        description="Balanced is the standard: set it on the root of every app. Use Airy for overview and home pages, onboarding, empty states, and short settings pages. For the workbench, logs, and long tables, use operational density inside Balanced."
+        description="Balanced is the standard: set it on the root of every app. Use Airy for overview and home pages, onboarding, empty states, and short settings pages. Use Operational for the workbench, logs, and long tables."
       >
         <ul className="ds-type-ui grid list-disc gap-1 pl-5 text-text-supporting">
           <li>A mood sets spacing and type sizes, so it wins over a density preset on the same element.</li>

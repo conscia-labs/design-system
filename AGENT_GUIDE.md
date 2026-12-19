@@ -50,15 +50,15 @@ Set shared preferences on the document root:
 <html
   lang="en"
   data-appearance="system"
-  data-density="comfortable"
+  data-mood="balanced"
   suppressHydrationWarning
 >
 ```
 
-Supported appearance values are `light`, `dark`, and `system`. Supported
-density values are `comfortable`, `compact`, and `operational`.
+Supported appearance values are `light`, `dark`, and `system`.
 
-`data-mood` values are `balanced` and `airy`. Put `data-mood="balanced"` on
+`data-mood` values are `operational`, `balanced` and `airy`: one look at
+three amounts of room. Put `data-mood="balanced"` on
 the root of every app: it is the standard. No attribute is the older bordered
 look, deprecated and replaced by balanced in 2.0; do not build new screens
 without a mood. Set a mood on the root or on a subtree that also sets
@@ -184,12 +184,14 @@ playground route for each family.
   owns a panel.
 - Use `Progress` for a running task and `ValueMeter` for a static measurement.
 - Use `ConfirmationDialog` or `AlertDialog` only for consequential decisions.
-- Use `operational` density for information-heavy administration, inventory,
-  and workspace surfaces. Keep `comfortable` for general-purpose product UI.
+- Do not use `data-density` or `DensityControl` in new code: density is
+  deprecated. Offer `MoodControl` (or `DesignPreferenceControls`) so people
+  can pick operational, balanced or airy.
 - Use `data-mood="balanced"` on the root of every app. Use `data-mood="airy"`
   for overview, onboarding, empty-state, and short settings pages, never for
-  the workbench, logs, or long tables; those use `operational` density inside
-  balanced.
+  the workbench, logs, or long tables; those use `data-mood="operational"`.
+- Fields are borderless fills with a 2px focus ring. Do not add borders or
+  focus styles to `Input`, `Select`, `Textarea` and the other field controls.
 - Use `MetricCard tone` (`highlight`, `supporting`, `accent`, `muted`) for at
   most one row of headline tiles. Status stays in badges and trends.
 
@@ -296,7 +298,7 @@ the app only if the product calls for that.
 
 Use the optional quiet sidebar treatment for lower-contrast product surfaces.
 It works with `variant="auto" | "light" | "dark"` and keeps appearance and
-density preferences in control:
+mood preferences in control:
 
 ```tsx
 <AppSidebar variant="auto" treatment="quiet">

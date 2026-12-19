@@ -143,7 +143,11 @@ test("playground display controls live in the header", () => {
   const shell = read("../components/app-shell.tsx");
 
   assert.match(shell, /<AppearanceControl /);
-  assert.match(shell, /<DensityControl /);
+  // Mood replaced density as the second display preference.
+  assert.doesNotMatch(shell, /DensityControl/);
+  assert.match(shell, /aria-label="Mood"/);
+  assert.match(read("../components/playground-mood-script.ts"), /playgroundMoodStorageKey = "conscia-mood:v1"/);
+  assert.match(read("../../../src/foundation/preferences.ts"), /moodStorageKey = "conscia-mood:v1"/);
   assert.doesNotMatch(shell, /<DesignPreferenceControls/);
 });
 
@@ -391,7 +395,7 @@ test("the playground opens in the airy mood and keeps Operational as a stored ch
   const moods = read("../app/moods/page.tsx");
 
   assert.match(mood, /defaultPlaygroundMood: ConsciaMood = "airy"/);
-  assert.match(mood, /current: "Operational"/);
+  assert.match(mood, /operational: "Operational"/);
   // Painted airy before hydration, then corrected from storage before paint.
   assert.match(layout, /<html[^>]*data-mood="airy"/);
   assert.match(themeScript, /playgroundMoodScript/);
@@ -409,7 +413,7 @@ test("the sidebar header glow fades out inside the header and stays under moods"
   assert.ok(glow, "the glow paints once across the border box");
   assert.match(glow[1], /^\s*140% 100% at 0% 0%/);
   assert.match(glow[1], /transparent\s*$/);
-  const moodHeader = styles.match(/:is\(\[data-mood="balanced"\], \[data-mood="airy"\]\) \[data-slot="app-sidebar-header"\] \{([^}]*)\}/)[1];
+  const moodHeader = styles.match(/\n\[data-mood\] \[data-slot="app-sidebar-header"\] \{([^}]*)\}/)[1];
   assert.match(moodHeader, /border-bottom-color: transparent/);
   assert.doesNotMatch(moodHeader, /background-image/);
 });
@@ -942,10 +946,11 @@ test("app header follows the shell: integrated bar, or a transparent sticky head
   assert.match(shell, /data-slot="app-header-title"/);
   // Auto resolves in CSS from the mood, so it never flashes the wrong layout on hydration.
   assert.match(styles, /\[data-header-layout="auto"\] \[data-slot="main-region"\] \{\n  padding-top: var\(--ds-topbar-height\);/);
-  assert.match(styles, /\[data-header-layout="split"\], :is\(\[data-mood="balanced"\], \[data-mood="airy"\]\) \[data-header-layout="auto"\]\) \[data-slot="main-region"\] > \[data-slot="app-header"\] \{\n  position: sticky;/);
+  assert.match(styles, /\[data-header-layout="split"\], \[data-mood\] \[data-header-layout="auto"\]\) \[data-slot="main-region"\] > \[data-slot="app-header"\] \{\n  position: sticky;/);
   assert.match(styles, /\[data-slot="app-header"\]\[data-variant="transparent"\]\[data-scrolled="true"\]::before/);
   assert.match(styles, /--ds-app-header-height: 4\.5rem;/);
-  assert.match(styles, /--ds-app-header-scrolled-radius: var\(--ds-radius-pill\);/);
+  // No mood floats the scrolled header; apps opt in with the --ds-app-header-scrolled-* tokens.
+  assert.equal(styles.match(/--ds-app-header-scrolled-radius:/g)?.length, 1);
 
   const example = read("../app/examples/floating-workspace/page.tsx");
   assert.match(example, /<AppHeader variant=\{header\}>/);
@@ -1048,11 +1053,12 @@ test("brand palette roles keep AA contrast in light mode", () => {
 test("balanced and airy moods keep text legible on their canvases and tints", () => {
   const styles = read("../../../src/foundation/styles.css");
   const preferences = read("../../../src/foundation/preferences.ts");
-  assert.match(preferences, /export type ConsciaMood = "current" \| "balanced" \| "airy";/);
+  assert.match(preferences, /export type ConsciaMood = "current" \| "operational" \| "balanced" \| "airy";/);
 
   const textSupporting = "575b69";
-  for (const mood of ["balanced", "airy"]) {
-    const block = styles.match(new RegExp(`\\[data-mood="${mood}"\\] \\{([^}]*)\\}`))?.[1];
+  // Balanced is the base every mood shares; operational and airy only retune it.
+  for (const [mood, selector] of [["balanced", "\\[data-mood\\]"]]) {
+    const block = styles.match(new RegExp(`\\n${selector} \\{([^}]*)\\}`))?.[1];
     assert.ok(block, `${mood} mood should define tokens`);
     const canvas = block.match(/--canvas: #([0-9a-f]{6});/)?.[1];
     assert.ok(canvas, `${mood} mood should set a light canvas`);
@@ -1065,7 +1071,7 @@ test("balanced and airy moods keep text legible on their canvases and tints", ()
   assert.match(styles, /\[data-slot="eyebrow"\], \[data-slot="table-head"\], \[data-slot="table-head"\] button\) \{\s*text-transform: none;/);
 
   // Moods float the sidebar unless the shell asks for a flush one.
-  const balancedBlock = styles.match(/\[data-mood="balanced"\] \{([^}]*)\}/)[1];
+  const balancedBlock = styles.match(/\n\[data-mood\] \{([^}]*)\}/)[1];
   const airyBlock = styles.match(/\[data-mood="airy"\] \{([^}]*)\}/)[1];
   assert.match(balancedBlock, /--ds-app-sidebar-inset: var\(--ds-sidebar-float-inset\);/);
   assert.match(airyBlock, /--ds-sidebar-float-inset: 0\.75rem;/);
@@ -1079,8 +1085,9 @@ test("balanced and airy moods keep text legible on their canvases and tints", ()
   assert.match(styles, /\n\[data-sidebar-variant="brand"\] \{\s*--sidebar-canvas: var\(--palette-burgundy\);/);
   assert.match(styles, /\n\[data-chrome="brand"\] \{\s*color-scheme: dark;/);
   assert.doesNotMatch(styles, /data-mood="(balanced|airy)"\]\) \[data-sidebar-variant="auto"\] \{/);
-  // The balanced white-overlay fill is for brand sidebars only, and must not reach airy, whose auto active item is the solid pill.
-  assert.match(styles, /\n\[data-mood="balanced"\] \[data-sidebar-active="auto"\]\[data-sidebar-variant="brand"\] [^{]*\{\s*--sidebar-active-background: rgb\(255 255 255 \/ 14%\);/);
+  // The white-overlay fill is for brand sidebars only, in every mood; no mood makes the active item a solid pill.
+  assert.doesNotMatch(styles, /data-mood="airy"\] \[data-sidebar-active="auto"\] :is/);
+  assert.match(styles, /\n\[data-mood\] \[data-sidebar-active="auto"\]\[data-sidebar-variant="brand"\] [^{]*\{\s*--sidebar-active-background: rgb\(255 255 255 \/ 14%\);/);
   // Solid active items invert the sidebar, so they read on every variant.
   assert.match(styles, /\[data-sidebar-active="solid"\] :is\([^)]*\) \{\s*--sidebar-active-background: var\(--sidebar-primary-text\);\s*--sidebar-active-foreground: var\(--sidebar-canvas\);/);
   // Burgundy on the white active pill and white on burgundy both clear AA.

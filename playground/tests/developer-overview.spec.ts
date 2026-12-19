@@ -55,7 +55,7 @@ test("quiet sidebar keeps its semantic surface and selection roles in both appea
       localStorage.setItem("conscia-appearance", nextAppearance);
       localStorage.setItem("conscia-appearance:v1", nextAppearance);
       // Moods restyle the active item; the quiet treatment is measured in Operational.
-      localStorage.setItem("conscia-playground-mood:v1", "current");
+      localStorage.setItem("conscia-mood:v1", "current");
     }, appearance);
     await page.emulateMedia({ colorScheme: appearance });
     await page.goto("/developer-overview");

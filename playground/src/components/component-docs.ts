@@ -136,7 +136,7 @@ const guidance: Record<string, ComponentGuidance> = {
     accessibility: "Preserve landmark order, label navigation, and provide a mobile search trigger and named sidebar toggle.",
     options: [
       { name: "headerLayout", values: "integrated · split · auto", guidance: "Integrated runs one header across the top. Split runs the sidebar full height with the brand in AppSidebarHeader. Auto is integrated without a mood and split under balanced or airy." },
-      { name: "AppHeader variant", values: "auto · bar · transparent", guidance: "Auto is a bar in an integrated shell and transparent inside MainRegion of a split one. Transparent headers draw a band once the page scrolls; airy floats it as a pill." },
+      { name: "AppHeader variant", values: "auto · bar · transparent", guidance: "Auto is a bar in an integrated shell and transparent inside MainRegion of a split one. Transparent headers draw a band once the page scrolls." },
       { name: "AppHeaderBrand · AppHeaderTitle", values: "header parts", guidance: "AppHeaderBrand shows only where the sidebar is not on screen. AppHeaderTitle swaps breadcrumbs for the page title once the page heading scrolls under the header." },
       { name: "AppSidebar treatment", values: "omitted (default) · quiet", guidance: "Quiet maps existing sidebar variables to semantic surfaces and selection roles while variant continues to control appearance." },
       { name: "brand chrome", values: "AppSidebar variant=\"brand\" · AppHeader tone=\"brand\"", guidance: "Paints the chrome Conscia burgundy in both appearances, as on conscia.com. Use them together. Controls inside switch to light-on-burgundy; the workspace stays on the neutral canvas." },
@@ -213,9 +213,9 @@ const guidance: Record<string, ComponentGuidance> = {
     ],
   },
   "filters-and-preferences": {
-    whenToUse: "Use FilterBar for removable applied criteria and preference controls for design-system-wide appearance and density.",
+    whenToUse: "Use FilterBar for removable applied criteria and preference controls for design-system-wide appearance and mood.",
     accessibility: "Filter removal actions must identify the filter. Preference labels should communicate the resulting mode.",
-    options: [{ name: "preference", values: "appearance · density", guidance: "Preferences persist at the root so overlays and portals inherit them." }],
+    options: [{ name: "preference", values: "appearance · mood", guidance: "Preferences persist at the root so overlays and portals inherit them." }],
   },
   workbench: {
     whenToUse: "Use for dense tools with stable global and secondary rails, a primary work area, and optional contextual inspection.",

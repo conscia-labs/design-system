@@ -1,5 +1,68 @@
 # Changelog
 
+## 1.10.0 - 2026-12-19
+
+The three moods become one look at three amounts of room, mood becomes a
+personal preference that replaces density, and fields lose their borders
+everywhere. Airy had drifted into its own style (pill buttons,
+a black pill in the sidebar); the parts people liked now belong to every mood.
+
+### Upgrading from 1.9.3
+
+No export is removed or renamed.
+
+- **Every app:** fields are now borderless fills with a 2px focus ring, with
+  or without a mood. Delete local field border and focus overrides, and
+  expect to replace visual snapshots that capture a field.
+- **`--ds-field-focus-ring` no longer does anything.** Remove it where you set
+  it; the focus ring takes `--focus`.
+- **Airy apps:** buttons, cards and fields take balanced's radii, the eyebrow
+  loses its pill, and the active sidebar item is a tint, not a solid pill.
+  Set `AppSidebar activeStyle="solid"` to keep the pill. The canvas is
+  balanced's light grey, and the scrolled header is a band; set the
+  `--ds-app-header-scrolled-*` tokens to float it again. This undoes the pill
+  1.9.3 gave trigger-rendered buttons; they still take the mood's styles
+  through `data-button-size`.
+- **Dense surfaces:** use `data-mood="operational"` in place of running with
+  no mood, and in place of `compact` or `operational` density.
+- **Preference pickers:** `DesignPreferenceControls` now shows Appearance and
+  Mood. Apps that render `DensityControl` themselves should swap it for
+  `MoodControl`. A person's stored density keeps applying until they pick a
+  mood; after that the density preset is ignored.
+
+### Added
+
+- **`data-mood="operational"`.** Balanced, tightened: smaller titles and
+  metric values, shorter rows and controls, less padding. `"operational"` is
+  added to `ConsciaMood`, `moodOptions`, and `moodProps`. It carries the
+  smaller text of the dense presets it replaces.
+- **Mood as a stored preference.** `MoodControl`, `moodStorageKey`
+  (`conscia-mood:v1`) and `userMoodOptions`. `useConsciaPreferences` returns
+  `mood`, `applyConsciaPreferences` takes it as an optional fifth argument,
+  and the bootstrap script applies a stored mood before paint. Until a person
+  chooses, the app's own `data-mood` stands.
+
+### Changed
+
+- **Fields are borderless fills in every mood and without one.** `Input`,
+  `Textarea`, `Select`, `DatePicker`, `SearchableSelect`, `DateTimeField`,
+  `InputGroup`, `NumberField`, `MultiSelect`, and `TagInput` use a translucent
+  fill that reads on canvas and surface alike. A field at rest no longer has
+  a 3:1 edge (WCAG 1.4.11); its fill, label and placeholder identify it.
+- **Field focus is one 2px ring in `--focus`** inside the field, replacing the
+  1px border and faint halo from 1.9.1. An invalid field shows the ring in
+  `--danger`.
+- **Airy differs from balanced in room only:** larger titles and metric
+  values, taller rows and fields, wider buttons, and more space. Its canvas,
+  radii, button shape, eyebrow, hover motion, sidebar colours and scrolled
+  header (a frosted band, no longer a floating pill) now match balanced.
+
+### Deprecated
+
+- **Density.** `data-density`, `ConsciaDensity`, `densityOptions`,
+  `densityStorageKey` and `DensityControl` keep working in 1.x and are
+  removed in 2.0. Moods cover the same range.
+
 ## 1.9.3 - 2026-12-17
 
 A `Button` rendered by a trigger (`DropdownMenuTrigger`, `DialogTrigger`,

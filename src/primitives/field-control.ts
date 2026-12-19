@@ -1,7 +1,8 @@
 /**
  * The frame every text-entry control shares, so Input, SearchableSelect,
- * DateTimeField, InputGroup and NumberField cannot drift apart. Focus is the
- * full-strength --focus border (the 3:1 indicator) plus a faint decorative halo.
+ * DateTimeField, InputGroup and NumberField cannot drift apart. The idle fill,
+ * focus ring and invalid ring are set per data-slot in styles.css, which wins
+ * over the border and ring utilities here.
  */
 const fieldFrameClasses =
   "flex h-[var(--ds-field-control-height)] w-full min-w-0 rounded-[var(--ds-field-control-radius)] border border-control-border bg-surface-control transition-colors";
