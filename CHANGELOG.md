@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.10.2 - 2026-12-24
+
+Keyboard focus is visible on the selected segment again. No API changes.
+
+### Fixed
+
+- `SegmentedControlItem` and the segmented `TabsTrigger` show the focus ring
+  when the selected segment has keyboard focus. The selected state's own ring
+  replaced it.
+- `--ds-shadow-raised` is an empty shadow (`0 0 #0000`) in the moods that draw
+  no raised shadow, not `none`. A list containing `none` is invalid CSS, so
+  every ring on an element with a raised shadow disappeared with it. If your
+  app sets this token to `none`, use `0 0 #0000`.
+
 ## 1.10.1 - 2026-12-19
 
 `DataTable` fixes for row clicks and cell state. No API changes.
