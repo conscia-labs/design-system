@@ -188,7 +188,7 @@ function TabsTrigger({
         resolvedVariant === "nested" &&
           "relative inline-flex h-full shrink-0 snap-start items-center justify-center gap-1.5 whitespace-nowrap px-0.5 text-sm font-medium text-text-supporting outline-none transition-colors duration-[var(--ds-duration-fast)] hover:text-text-primary focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus-ring data-active:text-brand-supporting",
         resolvedVariant === "segmented" &&
-          "inline-flex h-full items-center justify-center gap-2 whitespace-nowrap rounded-[calc(var(--ds-radius-control)-2px)] px-3 text-sm font-medium text-text-supporting outline-none transition-[background-color,color,box-shadow] hover:text-text-primary focus-visible:ring-2 focus-visible:ring-focus-ring data-active:bg-surface-track-selected data-active:text-text-primary data-active:shadow-raised data-active:ring-1 data-active:ring-inset data-active:ring-border-subtle",
+          "inline-flex h-full items-center justify-center gap-2 whitespace-nowrap rounded-[calc(var(--ds-radius-control)-2px)] px-3 text-sm font-medium text-text-supporting outline-none transition-[background-color,color,box-shadow] hover:text-text-primary focus-visible:ring-2 focus-visible:ring-focus-ring data-active:bg-surface-track-selected data-active:text-text-primary data-active:shadow-raised not-focus-visible:data-active:ring-1 not-focus-visible:data-active:ring-inset not-focus-visible:data-active:ring-border-subtle",
         className,
       )}
       {...props}

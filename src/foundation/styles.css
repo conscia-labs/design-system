@@ -890,7 +890,7 @@
   --ds-radius-surface: 0.875rem;
   --ds-radius-control: 0.625rem;
   --ds-field-control-radius: 0.625rem;
-  --ds-shadow-raised: none;
+  --ds-shadow-raised: 0 0 #0000;
   --surface-table-header: transparent;
   --ds-surface-padding: 1.5rem;
   --ds-space-group: 1.5rem;
@@ -964,7 +964,7 @@
 [data-mood="airy"] {
   --ds-field-control-height: 3rem;
   --ds-field-control-padding-x: 1.125rem;
-  --ds-shadow-raised: none;
+  --ds-shadow-raised: 0 0 #0000;
   --surface-table-header: transparent;
   --ds-surface-padding: 1.75rem;
   --ds-space-group: 1.75rem;

@@ -1063,7 +1063,7 @@ test("balanced and airy moods keep text legible on their canvases and tints", ()
     const canvas = block.match(/--canvas: #([0-9a-f]{6});/)?.[1];
     assert.ok(canvas, `${mood} mood should set a light canvas`);
     assert.ok(contrastRatio(textSupporting, canvas) >= 4.5, `text-supporting on the ${mood} canvas needs 4.5:1`);
-    assert.match(block, /--ds-shadow-raised: none;/);
+    assert.match(block, /--ds-shadow-raised: 0 0 #0000;/);
   }
   // Mood canvases are light only; dark mode keeps the dark canvas on scoped subtrees.
   assert.match(styles, /:root\.dark \[data-mood\],[\s\S]*?--canvas: #1a171a;/);
